@@ -8,13 +8,13 @@ Stable tag: 1.0.4
 Send more than one customized "membership expiration warning" email to users with PMPro.
 
 == Description ==
-By default, Paid Memberships Pro will send members an email notice 7 days prior to their expiration date. Use this add on to send notifications at additional intervals. It also allows you to set a custom email message for each additional interval (i.e. send a custom message at the 30 day and 60 days from expiration point).
+By default, Paid Memberships Pro will send members an email notice 7 days prior to their expiration date. This Add On replaces that single notice with its own schedule: by default, members are emailed 30, 60 and 90 days before their expiration date. Use the `pmproeewe_email_frequency_and_templates` filter to change when the emails are sent (add 7 to keep a notice in the last week) and to set a custom email message for each interval (i.e. send a custom message at the 30 day and 60 days from expiration point).
 
 == Installation ==
 
 1. Upload the `pmpro-extra-expiration-warning-emails` directory to the `/wp-content/plugins/` directory of your site.
 1. Activate the plugin through the `Plugins` menu in WordPress.
-1. Update the $emails array to change when the additional emails are sent and to define a custom template file, if desired.
+1. Use the `pmproeewe_email_frequency_and_templates` filter to change when the emails are sent and to define a custom template file, if desired.
 
 == Frequently Asked Questions ==
 
