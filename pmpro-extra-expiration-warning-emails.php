@@ -62,11 +62,8 @@ add_action( 'init', 'pmproeewe_test' );
 function pmproeewe_extra_emails() {
 	global $wpdb;
 
-	// New in v3.5: Unhook the PMPro_Scheduled_Actions class expiration reminder function.
-	if ( class_exists( 'PMPro_Recurring_Actions' ) ) {
-		remove_action( 'pmpro_schedule_daily', array( PMPro_Recurring_Actions::instance(), 'membership_expiration_reminders' ), 99 );
-	} else {
-		// Fallback for older versions of PMPro.
+	// Fallback for versions of PMPro before 3.5. Newer versions unhook core's reminder in pmproeewe_schedule_expiration_emails().
+	if ( ! class_exists( 'PMPro_Recurring_Actions' ) ) {
 		remove_action( 'pmpro_cron_expiration_warnings', 'pmpro_cron_expiration_warnings' );
 		// Clean up errors in the memberships_users table that could cause problems.
 		if( function_exists( 'pmpro_cleanup_memberships_users_table' ) ) {
@@ -263,6 +260,11 @@ function pmproeewe_schedule_expiration_emails() {
 	// New in v3.5: Hook the PMPro_Scheduled_Actions class daily action.
 	if ( class_exists( 'PMPro_Recurring_Actions' ) ) {
 		add_action( 'pmpro_schedule_daily', 'pmproeewe_extra_emails', 98 );
+
+		// Unhook core's expiration reminder. PMPro 3.6.3+ runs it quarter-hourly; 3.5 to 3.6.2 ran it daily.
+		$pmpro_recurring_actions = PMPro_Recurring_Actions::instance();
+		remove_action( 'pmpro_schedule_quarter_hourly', array( $pmpro_recurring_actions, 'membership_expiration_reminders' ), 99 );
+		remove_action( 'pmpro_schedule_daily', array( $pmpro_recurring_actions, 'membership_expiration_reminders' ), 99 );
 	} else {
 		// Fallback for older versions of PMPro.
 		add_action( 'pmpro_cron_expiration_warnings', 'pmproeewe_extra_emails', 5 );
